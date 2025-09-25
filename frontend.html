@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>AI Print Demo</title>
+</head>
+<body>
+  <h1>In thử bằng AI</h1>
+  <input id="prompt" placeholder="Nhập mô tả sản phẩm in ấn..." />
+  <button onclick="generateImage()">Tạo Hình Ảnh AI</button>
+  <div id="result"></div>
+
+  <script>
+  async function generateImage() {
+    const prompt = document.getElementById("prompt").value;
+    const res = await fetch("https://22d68d3e-75d8-4880-97e2-a30664063220-00-1kza8plx7mme3.pike.replit.dev/generate", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ prompt })
+    });
+    const data = await res.json();
+
+    const imgContainer = document.getElementById("result");
+    if (data.imageUrl) {
+      imgContainer.innerHTML = `<img src="${data.imageUrl}" alt="AI Image" />`;
+    } else {
+      imgContainer.innerHTML = `<p>Lỗi: ${data.error || "Không tạo được ảnh"}</p>`;
+    }
+  }
+  </script>
+</body>
+</html>
